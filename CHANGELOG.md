@@ -1,3 +1,9 @@
+## [1.0.0-dev.2](https://github.com/soogbad-new/soogbad-gboard-patches/compare/v1.0.0-dev.1...v1.0.0-dev.2) (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* keep auto-space working on every repeated punctuation mark ([d8d40f6](https://github.com/soogbad-new/soogbad-gboard-patches/commit/d8d40f64a6631ca2633d958aa3d55c84a8b71009))
+
 ## 1.0.0-dev.1 (2026-12-02)
 
 ### ✨ New Features

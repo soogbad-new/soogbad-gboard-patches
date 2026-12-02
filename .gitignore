@@ -79,6 +79,9 @@ cmake-build-*/
 # IntelliJ
 out/
 
+# VS Code Java (Eclipse JDT) output
+bin/
+
 # mpeltonen/sbt-idea plugin
 .idea_modules/
 

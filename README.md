@@ -1,20 +1,27 @@
-# 👋🧩 Morphe Patches template
+# Soogbad Gboard Patches
 
-Template repository for Morphe Patches.
+Extra Gboard patches for use with [Morphe](https://morphe.software), designed to be applied together with
+[jasonwu1994/Gboard-patches](https://github.com/jasonwu1994/Gboard-patches).
 
 ## ❓ About
 
-Patches for apps I like.
+- **Auto-Space Before Line Breaks**: Gboard only adds its automatic space after `.` `,` `?` and `!` when nothing
+  follows the cursor. This patch also adds it when a line break follows the cursor in multiline fields, so editing
+  any line behaves like typing at the end of the text. It follows Gboard's own "Auto-space after punctuation"
+  setting and skips numbers such as `3.5` and `1,000`.
 
-<!-- TODO: Update this about section with a brief introduction/summary about this repo and what it offers. -->
+These patches carry their own code and do not depend on any other patch source.
 
 ### How to use these patches
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/xyz-user/xyz-patches
+1. Click the button below, or manually add this repo url to Morphe Manager: https://github.com/soogbad-new/soogbad-gboard-patches
 
-<a href="https://morphe.software/add-source?github=xyz-user/xyz-patches">
+<a href="https://morphe.software/add-source?github=soogbad-new/soogbad-gboard-patches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
+
+2. To combine them with another Gboard patch source, use **Expert mode** in Morphe Manager. It shows a tab per
+   source, and the app is patched with the patches selected in all of them.
 
 ## 🩹 Patches list
 
@@ -147,4 +154,4 @@ See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation
 
 ## 📜 License
 
-UserXYZ Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+Soogbad Gboard Patches are licensed under the [GNU General Public License v3.0](LICENSE)

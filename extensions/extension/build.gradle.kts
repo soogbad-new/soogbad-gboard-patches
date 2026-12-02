@@ -3,5 +3,9 @@ extension {
 }
 
 android {
-    namespace = "app.template.extension"
+    namespace = "app.soogbad.gboard.extension"
+}
+
+dependencies {
+    testImplementation(libs.junit)
 }

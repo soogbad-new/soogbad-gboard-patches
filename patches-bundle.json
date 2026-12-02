@@ -1,7 +1,7 @@
 {
-  "created_at": "",
-  "description": "",
-  "download_url": "",
+  "created_at": "2026-12-02T23:12:15",
+  "description": "## [1.0.0-dev.3](https://github.com/soogbad-new/soogbad-gboard-patches/compare/v1.0.0-dev.2...v1.0.0-dev.3) (2026-12-02)\n\n### 🐛 Bug Fixes\n\n* ignore Gboard's internal key events so auto-space fires reliably ([6461fba](https://github.com/soogbad-new/soogbad-gboard-patches/commit/6461fba7d4c314125fddd96a97b328c1f23bc282))",
+  "download_url": "https://github.com/soogbad-new/soogbad-gboard-patches/releases/download/v1.0.0-dev.3/patches-1.0.0-dev.3.mpp",
   "signature_download_url": "",
-  "version": ""
+  "version": "1.0.0-dev.3"
 }

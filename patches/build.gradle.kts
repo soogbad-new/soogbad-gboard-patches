@@ -10,17 +10,16 @@ plugins {
     alias(libs.plugins.animalsniffer)
 }
 
-group = "app.template"
+group = "app.soogbad.gboard"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
-        name = "UserXYZ Patches"
-        description = "Patches for apps I like"
-        source = "git@github.com:UserXYZ/morphe-patches.git"
-        author = "Awesome dev"
-        contact = "na"
-        website = "na"
+        name = "Soogbad Gboard Patches"
+        description = "Extra Gboard patches, designed to be used alongside other Gboard patch sources"
+        source = "git@github.com:soogbad-new/soogbad-gboard-patches.git"
+        author = "soogbad-new"
+        contact = "https://github.com/soogbad-new/soogbad-gboard-patches/issues"
+        website = "https://github.com/soogbad-new/soogbad-gboard-patches"
         license = "GPLv3"
     }
 }

@@ -5,13 +5,14 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 
 import android.view.KeyEvent;
+import com.google.android.libraries.inputmethod.metadata.SoftKeyDef;
 import org.junit.Test;
 
 public class SoftKeyEventReaderTest {
     enum Action { PRESS, LONG_PRESS, DOWN, UP, ON_FOCUS }
     enum Intention { DEFAULT }
 
-    // Mirrors Gboard's soft-key event: an action enum, one-entry array, hardware event and unrelated fields.
+    // Mirrors Gboard's soft-key event: an action enum, one-entry array, key definition, hardware event and unrelated fields.
     static final class Entry {
         final int code;
         final Intention intention;
@@ -29,6 +30,7 @@ public class SoftKeyEventReaderTest {
     static final class Event {
         Action action;
         Entry[] entries;
+        SoftKeyDef key;
         KeyEvent hardware;
         long time;
         Object extra;
@@ -48,7 +50,7 @@ public class SoftKeyEventReaderTest {
         assertEquals("", reader.typedText(event(Action.PRESS, null)));
     }
 
-    @Test public void ignoresTouchPhasesFocusAndMalformedEvents() throws Exception {
+    @Test public void ignoresTouchPhasesFocusInternalAndMalformedEvents() throws Exception {
         SoftKeyEventReader reader = SoftKeyEventReader.resolve(Event.class);
         assertNull(reader.typedText(event(Action.DOWN, ".")));
         assertNull(reader.typedText(event(Action.UP, ".")));
@@ -56,6 +58,9 @@ public class SoftKeyEventReaderTest {
         Event empty = event(Action.PRESS, ".");
         empty.entries = new Entry[0];
         assertNull(reader.typedText(empty));
+        Event internal = event(Action.PRESS, "INSERT_CHARACTER");
+        internal.key = null;
+        assertNull(reader.typedText(internal));
         assertNull(reader.typedText(new Object()));
         assertNull(reader.typedText(null));
     }
@@ -68,6 +73,7 @@ public class SoftKeyEventReaderTest {
     private static Event event(Action action, Object payload) {
         Event event = new Event();
         event.action = action;
+        event.key = new SoftKeyDef();
         event.entries = new Entry[] {new Entry(46, Intention.DEFAULT, payload, 0)};
         return event;
     }

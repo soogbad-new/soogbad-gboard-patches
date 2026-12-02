@@ -18,11 +18,13 @@ import java.util.Set;
 final class SoftKeyEventReader {
     private static final List<String> ACTION_NAMES = List.of("DOWN", "UP", "PRESS");
     private static final Set<String> NON_INPUT_ACTIONS = Set.of("DOWN", "UP", "ON_FOCUS");
+    private static final String SOFT_KEY_DEF = "com.google.android.libraries.inputmethod.metadata.SoftKeyDef";
 
     private final Class<?> eventType;
     private final Field action;
     private final Field entries;
     private final Field hardwareEvent;
+    private final Field keyDef;
     private final Field payload;
 
     private SoftKeyEventReader(Class<?> event) throws ReflectiveOperationException {
@@ -31,6 +33,7 @@ final class SoftKeyEventReader {
         entries = uniqueField(event, "entry array", f -> f.getType().isArray()
                 && hasEntryConstructor(f.getType().getComponentType()));
         hardwareEvent = uniqueField(event, "KeyEvent", f -> f.getType() == KeyEvent.class);
+        keyDef = uniqueField(event, "SoftKeyDef", f -> f.getType().getName().equals(SOFT_KEY_DEF));
         payload = uniqueField(entries.getType().getComponentType(), "payload",
                 f -> f.getType() == Object.class);
     }
@@ -45,10 +48,11 @@ final class SoftKeyEventReader {
 
     /**
      * The text a soft key enters, "" for a soft key that enters no text, or null for events that
-     * are not a soft-key input (hardware keys, touch down/up, focus).
+     * are not a soft-key input (hardware keys, touch down/up, focus, Gboard's internal notifications).
      */
     String typedText(Object event) throws ReflectiveOperationException {
-        if (event == null || event.getClass() != eventType || hardwareEvent.get(event) != null) {
+        if (event == null || event.getClass() != eventType || hardwareEvent.get(event) != null
+                || keyDef.get(event) == null) {
             return null;
         }
         Object kind = action.get(event);

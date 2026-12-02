@@ -83,13 +83,9 @@ public final class LineBreakAutoSpaceRuntime {
                     ownSpaceEnd = newSelStart + 1;
                 }
                 case MOVE_SPACE -> {
-                    connection.beginBatchEdit();
-                    try {
-                        connection.deleteSurroundingText(2, 0);
-                        connection.commitText(typed + " ", 1);
-                    } finally {
-                        connection.endBatchEdit();
-                    }
+                    // Not batched: a net-unchanged cursor sends Gboard no selection update, leaving its text cache stale.
+                    connection.deleteSurroundingText(2, 0);
+                    connection.commitText(typed + " ", 1);
                     ownSpaceEnd = newSelStart;
                 }
                 case NONE -> { }
